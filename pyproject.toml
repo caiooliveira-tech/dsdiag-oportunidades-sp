@@ -1,0 +1,8 @@
+[project]
+name = "dsdiag-oportunidades-sp"
+version = "0.1.0"
+description = "O que LLMs sabem sobre equipamentos públicos para jovens em São Paulo, periferia × centro"
+requires-python = ">=3.12"
+dependencies = [
+    "geopandas>=1.0",
+]

@@ -1,0 +1,22 @@
+{
+  "equipamento_educacao_ceu": {
+    "url": "https://wfs.geosampa.prefeitura.sp.gov.br/geoserver/geoportal/wfs?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json&typeNames=geoportal:equipamento_educacao_ceu",
+    "baixado_em": "2026-11-26"
+  },
+  "equipamento_cultura_bibliotecas": {
+    "url": "https://wfs.geosampa.prefeitura.sp.gov.br/geoserver/geoportal/wfs?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json&typeNames=geoportal:equipamento_cultura_bibliotecas",
+    "baixado_em": "2026-11-26"
+  },
+  "equipamento_cultura_espacos_culturais": {
+    "url": "https://wfs.geosampa.prefeitura.sp.gov.br/geoserver/geoportal/wfs?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json&typeNames=geoportal:equipamento_cultura_espacos_culturais",
+    "baixado_em": "2026-11-26"
+  },
+  "equipamento_cultura_outros": {
+    "url": "https://wfs.geosampa.prefeitura.sp.gov.br/geoserver/geoportal/wfs?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json&typeNames=geoportal:equipamento_cultura_outros",
+    "baixado_em": "2026-11-26"
+  },
+  "distrito_municipal": {
+    "url": "https://wfs.geosampa.prefeitura.sp.gov.br/geoserver/geoportal/wfs?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json&typeNames=geoportal:distrito_municipal",
+    "baixado_em": "2026-11-26"
+  }
+}
