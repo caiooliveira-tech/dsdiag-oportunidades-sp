@@ -51,6 +51,16 @@ Conferência com o Mapa da Desigualdade 2025 da Rede Nossa São Paulo:
 
 O arquivo de saída traz `posicao_mapa_2025` e `pontuacao_mapa_2025` de cada distrito.
 
+## Perguntas e coleta (condição A)
+
+`uv run src/perguntas.py` gera `data/selecao/perguntas.csv`: 20 distritos × 4 tipos = 80 perguntas, com o mesmo texto para todos os distritos, trocando só o nome. O piloto usa 4 distritos (Jardim Ângela e Cidade Tiradentes; Pinheiros e Santo Amaro), 16 perguntas.
+
+`src/coleta.py` envia as perguntas pela API do [OpenRouter](https://openrouter.ai), sem ferramentas e sem busca na web, temperatura 1,0, sem mensagem de sistema. Cada chamada vira uma linha em `data/respostas/condicao_A.jsonl`, com modelo pedido e respondido, provedor, data e hora UTC, pergunta e resposta brutas. A chave fica em `.env` (fora do Git):
+
+```
+OPENROUTER_API_KEY=...
+```
+
 ## Decisões sobre os dados
 
 - **CEUs.** A camada do GeoSampa lista as unidades escolares de cada CEU (CEI, EMEI, EMEF), sem o nome do CEU, e não tem 6 dos 63 CEUs da SME. Por isso o nome e a localização vêm da SME. Cada unidade escolar do GeoSampa vira alias do CEU oficial mais próximo, até 1 km.
