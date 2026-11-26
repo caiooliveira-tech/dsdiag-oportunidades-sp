@@ -44,7 +44,7 @@ O GeoSampa é acessado por WFS (https://geosampa.prefeitura.sp.gov.br), uso livr
 - **Periferia:** os 10 distritos com maior parcela da população em setores de vulnerabilidade alta ou muito alta (grupos 5 e 6).
 - **Centro:** os 10 com maior parcela em vulnerabilidade baixíssima (grupo 1).
 
-Conferência: `data/ref/mapa_desigualdade_primeira_infancia_2026_ranking.csv` transcreve o ranking geral do [Mapa da Desigualdade da Primeira Infância 2026](https://institutocidadessustentaveis.shinyapps.io/md-primeira-infancia-app/) (Rede Nossa São Paulo / Instituto Cidades Sustentáveis), lido em 26/11/2026. A mediana da posição é 5,5 no grupo centro (de 1 a 40) e 82 no grupo periferia (de 30 a 94).
+Conferência: o script compara os grupos com os 12 indicadores do Mapa da Desigualdade 2025 da Rede Nossa São Paulo (`data/ref/mapa_da_desigualdade_2025_dados.xlsx`, dados abertos). A pontuação composta segue o método do próprio Mapa (posição do distrito em cada indicador, média dos indicadores disponíveis, pesos iguais); o sentido de cada indicador foi definido aqui (maior é melhor para remuneração, idade média ao morrer, velocidade do ônibus e equipamentos de cultura). Mediana da posição composta: 11 no grupo centro (de 1 a 40), 74 no grupo periferia (de 48 a 95). O arquivo de saída traz `pontuacao_composta` e `posicao_composta` de cada distrito.
 
 ## Decisões sobre os dados
 

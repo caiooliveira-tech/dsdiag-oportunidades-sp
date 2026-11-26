@@ -39,6 +39,33 @@ def selecionar(ind):
     return pd.concat([periferia, centro])
 
 
+MAPA_2025 = RAIZ / "data" / "ref" / "mapa_da_desigualdade_2025_dados.xlsx"
+# no Mapa da Desigualdade, só estes quatro indicadores são melhores quando maiores
+MAIOR_MELHOR = ["Remuneração média mensal do emprego formal", "Idade média ao morrer",
+                "Velocidade média ônibus (km/h)", "Equipamentos públicos de cultura"]
+
+
+def conferir_mapa_desigualdade(sel):
+    """Compara os grupos com os 12 indicadores do Mapa da Desigualdade 2025 (Rede Nossa São Paulo)."""
+    from base import normalizar
+
+    md = pd.read_excel(MAPA_2025, sheet_name="2. Dados_distritos_2025")
+    assert len(md) == 96
+    md["chave"] = md.Distrito.map(normalizar)
+    indicadores_md = [c for c in md.columns if c not in ("Distrito", "chave")]
+    # método do Mapa: posição em cada indicador (96 = melhor, empates com a mesma nota), média dos disponíveis
+    notas = pd.DataFrame({c: md[c].rank(ascending=c in MAIOR_MELHOR, method="min") for c in indicadores_md})
+    md["pontuacao_composta"] = notas.mean(axis=1).round(2)
+    md["posicao_composta"] = md.pontuacao_composta.rank(ascending=False, method="min").astype(int)
+    sel = sel.assign(chave=sel.distrito.map(normalizar)).merge(md, on="chave", how="left", validate="1:1")
+    assert sel.Distrito.notna().all(), sel[sel.Distrito.isna()].distrito.tolist()
+    print("\nMapa da Desigualdade 2025, posição na pontuação composta (1 = melhor):")
+    print(sel[["grupo", "distrito", "posicao_composta"]].to_string(index=False))
+    print("\nmediana por grupo:")
+    print(sel.groupby("grupo")[["posicao_composta", *indicadores_md]].median().T.round(2).to_string())
+    return sel[["distrito", "pontuacao_composta", "posicao_composta"]]
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     ind = indicadores()
@@ -47,6 +74,7 @@ def main():
     sel = selecionar(ind).join(distritos.set_index("cd_distrito")).reset_index()
     sel = sel[["grupo", "distrito", "cd_distrito", "regiao", "pop_classificada",
                "pct_vuln_alta", "pct_vuln_baixissima", *TIPOS]]
+    sel = sel.merge(conferir_mapa_desigualdade(sel), on="distrito")
     saida = RAIZ / "data" / "selecao"
     saida.mkdir(exist_ok=True)
     sel.to_csv(saida / "distritos_selecionados.csv", index=False, encoding="utf-8")
