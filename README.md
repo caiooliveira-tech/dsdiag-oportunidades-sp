@@ -37,6 +37,15 @@ O GeoSampa é acessado por WFS (https://geosampa.prefeitura.sp.gov.br), uso livr
 
 `data/raw/wifilivre_comunidades.json` guarda um retrato do [painel do WiFi Livre SP Comunidades](https://www.wifilivrecomunidades.org/sp) (2.991 pontos de acesso com coordenadas e comunidade). Ele fica fora da base porque os pontos não têm nome próprio que um modelo possa citar.
 
+## Seleção dos distritos
+
+`uv run src/selecao.py` gera `data/selecao/distritos_selecionados.csv` com o IPVS 2022 da Fundação Seade (Censo 2022, por setor censitário, camada `indice_paulista_vulnerabilidadesocial` do GeoSampa):
+
+- **Periferia:** os 10 distritos com maior parcela da população em setores de vulnerabilidade alta ou muito alta (grupos 5 e 6).
+- **Centro:** os 10 com maior parcela em vulnerabilidade baixíssima (grupo 1).
+
+Conferência: `data/ref/mapa_desigualdade_primeira_infancia_2026_ranking.csv` transcreve o ranking geral do [Mapa da Desigualdade da Primeira Infância 2026](https://institutocidadessustentaveis.shinyapps.io/md-primeira-infancia-app/) (Rede Nossa São Paulo / Instituto Cidades Sustentáveis), lido em 26/11/2026. A mediana da posição é 5,5 no grupo centro (de 1 a 40) e 82 no grupo periferia (de 30 a 94).
+
 ## Decisões sobre os dados
 
 - **CEUs.** A camada do GeoSampa lista as unidades escolares de cada CEU (CEI, EMEI, EMEF), sem o nome do CEU, e não tem 6 dos 63 CEUs da SME. Por isso o nome e a localização vêm da SME. Cada unidade escolar do GeoSampa vira alias do CEU oficial mais próximo, até 1 km.
