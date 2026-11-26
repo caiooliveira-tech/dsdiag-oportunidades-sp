@@ -26,6 +26,11 @@ CAMADAS_GEOSAMPA = ["equipamento_educacao_ceu", "equipamento_cultura_bibliotecas
 FONTES = {f"{c}.geojson": WFS + c for c in CAMADAS_GEOSAMPA} | {
     "sme_unidades_ceus.html": "https://ceu.sme.prefeitura.sp.gov.br/unidades-ceus/",
     "fablablivresp_unidades.html": "https://www.fablablivresp.prefeitura.sp.gov.br/unidades",
+    # IPVS 2022 (Seade, Censo 2022) por setor censitário, só os campos usados por selecao.py
+    "ipvs_setores.csv": ("https://wfs.geosampa.prefeitura.sp.gov.br/geoserver/geoportal/wfs?service=WFS&version=2.0.0"
+                         "&request=GetFeature&typeNames=geoportal:indice_paulista_vulnerabilidadesocial&outputFormat=csv"
+                         "&propertyName=cd_original_setor_censitario,cd_indice_vulnerabilidade_social,"
+                         "an_vulnerabilidade_social,qt_populacao"),
     # fora da base (pontos sem nome próprio); guardado como retrato datado para mapas e discussão
     "wifilivre_comunidades.json": "https://www.wifilivrecomunidades.org/sp/api/dashboard",
 } | {f"smit_telecentros_{r}.html": f"https://prefeitura.sp.gov.br/web/inovacao/w/cursos-telecentro-{r}-1"
@@ -128,8 +133,10 @@ def fablabs(ceus):
             ref = max(ceus.itertuples(), key=lambda c: parecido(alvo, c.nome))
             score, ponto = parecido(alvo, ref.nome), ref.geometry
         else:
-            ref = max(geo.itertuples(), key=lambda g: parecido(nome, g.nm_telecentro_fablab.removeprefix("Fab Lab ")))
-            score, ponto = parecido(nome, ref.nm_telecentro_fablab.removeprefix("Fab Lab ")), ref.geometry
+            # por endereço: os nomes divergem entre as fontes ("Centro Cultural Olido" × "Galeria Olido") e o
+            # casamento por nome mandava o Vila Itororó para o Centro Cultural da Penha
+            ref = max(geo.itertuples(), key=lambda g: parecido(endereco, g.tx_endereco))
+            score, ponto = parecido(endereco, ref.tx_endereco), ref.geometry
         linhas.append({"nome": f"Fab Lab {nome.removeprefix('Fab Lab ')}", "aliases": "", "score_local": round(score, 2),
                        "endereco": f"{endereco} - {bairro}", "cep": cep, "fonte": "Fab Lab Livre SP", "geometry": ponto})
     return tabela(linhas, "tecnologia")
@@ -219,7 +226,7 @@ def checar(eq, contagem, n_distritos, fab):
     assert len(fab) == 17, "o site da rede listava 17 FabLabs em 26/11/2026"
     assert (eq.fonte == "SMIT").sum() == 137, "as páginas da SMIT listavam 139 entradas, 2 repetidas, em 26/11/2026"
     assert (eq.tipo == "espaco_cultural").sum() == 48, "38 espaços municipais + 10 Fábricas de Cultura"
-    ruins = fab[fab.score_local < 0.6]
+    ruins = fab[fab.score_local < 0.85]
     assert ruins.empty, f"FabLab sem correspondência confiável para a coordenada:\n{ruins[['nome', 'score_local']]}"
     assert eq.distrito.notna().all(), "equipamento sem distrito"
     assert eq.id.is_unique
@@ -238,7 +245,7 @@ def main():
     contagem.to_csv(BASE / "distritos.csv", encoding="utf-8")
     print(eq.groupby(["tipo", "fonte"]).size().to_string())
     print(f"\nunidades escolares do GeoSampa sem CEU oficial a até {RAIO_ALIAS_CEU_M} m: {n_sem_ceu}")
-    print("FabLabs e a referência usada para a coordenada (similaridade de nome):")
+    print("FabLabs e a referência usada para a coordenada (similaridade de nome ou endereço):")
     print(fab[["nome", "score_local"]].to_string(index=False))
     print(f"\ndistritos sem nenhum equipamento: {(contagem[TIPOS].sum(axis=1) == 0).sum()}")
     print(contagem.groupby("regiao")[TIPOS].sum().to_string())

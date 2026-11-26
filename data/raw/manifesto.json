@@ -62,5 +62,9 @@
   "smit_telecentros_leste.html": {
     "url": "https://prefeitura.sp.gov.br/web/inovacao/w/cursos-telecentro-leste-1",
     "baixado_em": "2026-11-26"
+  },
+  "ipvs_setores.csv": {
+    "url": "https://wfs.geosampa.prefeitura.sp.gov.br/geoserver/geoportal/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=geoportal:indice_paulista_vulnerabilidadesocial&outputFormat=csv&propertyName=cd_original_setor_censitario,cd_indice_vulnerabilidade_social,an_vulnerabilidade_social,qt_populacao",
+    "baixado_em": "2026-11-26"
   }
 }
