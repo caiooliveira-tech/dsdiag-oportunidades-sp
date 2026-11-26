@@ -1,21 +1,21 @@
-grupo,distrito,cd_distrito,regiao,pop_classificada,pct_vuln_alta,pct_vuln_baixissima,biblioteca,ceu,espaco_cultural,tecnologia,pontuacao_composta,posicao_composta
-periferia,JARDIM ANGELA,43,Sul,308865,70.2,0.0,1,2,0,7,38.83,79
-periferia,GRAJAU,30,Sul,378314,60.9,0.0,1,3,1,4,40.25,71
-periferia,PARELHEIROS,55,Sul,147542,59.2,0.0,0,1,1,3,44.0,57
-periferia,PEDREIRA,58,Sul,162297,56.9,0.0,1,1,0,2,28.58,94
-periferia,SAO RAFAEL,75,Leste,147692,53.9,0.0,1,1,1,2,39.67,73
-periferia,IGUATEMI,33,Leste,148507,53.3,0.4,1,2,0,3,39.5,75
-periferia,CIDADE TIRADENTES,25,Leste,192805,52.4,0.0,5,3,3,7,43.5,60
-periferia,BRASILANDIA,11,Norte,242380,52.0,0.2,1,1,1,2,26.83,95
-periferia,LAJEADO,96,Leste,163809,46.9,0.0,3,2,0,3,37.58,83
-periferia,JARDIM HELENA,44,Leste,128669,46.8,0.0,2,1,0,2,45.58,48
-centro,MOEMA,32,Sul,81862,0.0,98.3,2,0,0,0,70.08,2
-centro,JARDIM PAULISTA,45,Oeste,81505,0.0,98.2,0,0,0,0,54.45,18
-centro,PINHEIROS,62,Oeste,65065,0.0,95.0,3,0,0,0,54.5,17
-centro,ITAIM BIBI,35,Oeste,101038,0.3,93.5,1,0,1,0,59.25,10
-centro,ALTO DE PINHEIROS,2,Oeste,37359,0.0,91.6,2,0,0,0,70.27,1
-centro,PERDIZES,60,Oeste,102307,0.0,90.9,1,0,0,0,61.92,7
-centro,VILA MARIANA,90,Sul,126459,1.0,89.7,2,0,0,2,62.75,5
-centro,CONSOLACAO,26,Centro,53046,0.0,78.2,1,0,0,1,57.91,12
-centro,BARRA FUNDA,6,Oeste,33308,6.5,77.4,1,0,0,0,46.91,40
-centro,SANTO AMARO,71,Sul,85017,0.0,74.6,2,0,3,1,55.42,15
+grupo,distrito,cd_distrito,regiao,pop_classificada,pct_vuln_alta,pct_vuln_baixissima,biblioteca,ceu,espaco_cultural,tecnologia,posicao_mapa_2025,pontuacao_mapa_2025
+periferia,JARDIM ANGELA,43,Sul,308865,70.2,0.0,1,2,0,7,76,55.27
+periferia,GRAJAU,30,Sul,378314,60.9,0.0,1,3,1,4,84,54.46
+periferia,PARELHEIROS,55,Sul,147542,59.2,0.0,0,1,1,3,46,59.0
+periferia,PEDREIRA,58,Sul,162297,56.9,0.0,1,1,0,2,89,52.9
+periferia,SAO RAFAEL,75,Leste,147692,53.9,0.0,1,1,1,2,60,57.6
+periferia,IGUATEMI,33,Leste,148507,53.3,0.4,1,2,0,3,65,56.98
+periferia,CIDADE TIRADENTES,25,Leste,192805,52.4,0.0,5,3,3,7,73,56.42
+periferia,BRASILANDIA,11,Norte,242380,52.0,0.2,1,1,1,2,96,47.27
+periferia,LAJEADO,96,Leste,163809,46.9,0.0,3,2,0,3,88,53.25
+periferia,JARDIM HELENA,44,Leste,128669,46.8,0.0,2,1,0,2,37,59.94
+centro,MOEMA,32,Sul,81862,0.0,98.3,2,0,0,0,2,70.98
+centro,JARDIM PAULISTA,45,Oeste,81505,0.0,98.2,0,0,0,0,16,63.14
+centro,PINHEIROS,62,Oeste,65065,0.0,95.0,3,0,0,0,8,68.0
+centro,ITAIM BIBI,35,Oeste,101038,0.3,93.5,1,0,1,0,4,70.19
+centro,ALTO DE PINHEIROS,2,Oeste,37359,0.0,91.6,2,0,0,0,3,70.65
+centro,PERDIZES,60,Oeste,102307,0.0,90.9,1,0,0,0,7,68.33
+centro,VILA MARIANA,90,Sul,126459,1.0,89.7,2,0,0,2,9,67.94
+centro,CONSOLACAO,26,Centro,53046,0.0,78.2,1,0,0,1,1,71.09
+centro,BARRA FUNDA,6,Oeste,33308,6.5,77.4,1,0,0,0,6,68.58
+centro,SANTO AMARO,71,Sul,85017,0.0,74.6,2,0,3,1,11,66.12

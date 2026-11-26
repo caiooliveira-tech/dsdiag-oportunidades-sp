@@ -44,7 +44,12 @@ O GeoSampa é acessado por WFS (https://geosampa.prefeitura.sp.gov.br), uso livr
 - **Periferia:** os 10 distritos com maior parcela da população em setores de vulnerabilidade alta ou muito alta (grupos 5 e 6).
 - **Centro:** os 10 com maior parcela em vulnerabilidade baixíssima (grupo 1).
 
-Conferência: o script compara os grupos com os 12 indicadores do Mapa da Desigualdade 2025 da Rede Nossa São Paulo (`data/ref/mapa_da_desigualdade_2025_dados.xlsx`, dados abertos). A pontuação composta segue o método do próprio Mapa (posição do distrito em cada indicador, média dos indicadores disponíveis, pesos iguais); o sentido de cada indicador foi definido aqui (maior é melhor para remuneração, idade média ao morrer, velocidade do ônibus e equipamentos de cultura). Mediana da posição composta: 11 no grupo centro (de 1 a 40), 74 no grupo periferia (de 48 a 95). O arquivo de saída traz `pontuacao_composta` e `posicao_composta` de cada distrito.
+Conferência com o Mapa da Desigualdade 2025 da Rede Nossa São Paulo:
+
+- `data/ref/mapa_desigualdade_2025_ranking.csv`: ranking geral dos 96 distritos, transcrito do [app do Mapa](https://institutocidadessustentaveis.shinyapps.io/mapadesigualdadesaopaulo2025/) em 26/11/2026. Mediana da posição: 6,5 no grupo centro (de 1 a 16), 74,5 no grupo periferia (de 37 a 96).
+- `data/ref/mapa_da_desigualdade_2025_dados.xlsx`: planilha de dados abertos com 12 indicadores por distrito, usada para comparar as medianas dos grupos.
+
+O arquivo de saída traz `posicao_mapa_2025` e `pontuacao_mapa_2025` de cada distrito.
 
 ## Decisões sobre os dados
 
