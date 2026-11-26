@@ -42,5 +42,25 @@
   "wifilivre_comunidades.json": {
     "url": "https://www.wifilivrecomunidades.org/sp/api/dashboard",
     "baixado_em": "2026-11-26"
+  },
+  "smit_telecentros_centro.html": {
+    "url": "https://prefeitura.sp.gov.br/web/inovacao/w/cursos-telecentro-centro-1",
+    "baixado_em": "2026-11-26"
+  },
+  "smit_telecentros_norte.html": {
+    "url": "https://prefeitura.sp.gov.br/web/inovacao/w/cursos-telecentro-norte-1",
+    "baixado_em": "2026-11-26"
+  },
+  "smit_telecentros_sul.html": {
+    "url": "https://prefeitura.sp.gov.br/web/inovacao/w/cursos-telecentro-sul-1",
+    "baixado_em": "2026-11-26"
+  },
+  "smit_telecentros_oeste.html": {
+    "url": "https://prefeitura.sp.gov.br/web/inovacao/w/cursos-telecentro-oeste-1",
+    "baixado_em": "2026-11-26"
+  },
+  "smit_telecentros_leste.html": {
+    "url": "https://prefeitura.sp.gov.br/web/inovacao/w/cursos-telecentro-leste-1",
+    "baixado_em": "2026-11-26"
   }
 }

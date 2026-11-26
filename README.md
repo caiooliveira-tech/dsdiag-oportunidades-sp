@@ -11,7 +11,7 @@ uv run src/base.py            # usa as fontes já salvas em data/raw
 uv run src/base.py --baixar   # baixa tudo de novo
 ```
 
-O script valida a própria saída: 96 distritos, 63 CEUs, 17 FabLabs com localização confiável, todo equipamento com distrito.
+O script valida a própria saída: 96 distritos, 63 CEUs, 10 Fábricas de Cultura, 17 FabLabs com localização confiável, 137 telecentros, todo equipamento com distrito.
 
 ## Saídas
 
@@ -28,9 +28,9 @@ O script valida a própria saída: 96 distritos, 63 CEUs, 17 FabLabs com localiz
 |---|---|---|
 | CEU (63) | [Lista de unidades da SME](https://ceu.sme.prefeitura.sp.gov.br/unidades-ceus/) | Nome oficial, endereço e coordenadas do mapa da página. Nomes das unidades escolares do GeoSampa (`equipamento_educacao_ceu`) entram como aliases |
 | Biblioteca (152) | GeoSampa `equipamento_cultura_bibliotecas` | Inclui Bosques e Pontos de Leitura |
-| Espaço cultural (49) | GeoSampa `equipamento_cultura_espacos_culturais` + Fábricas de Cultura de `equipamento_cultura_outros` | |
+| Espaço cultural (48) | GeoSampa `equipamento_cultura_espacos_culturais` (38) + 10 Fábricas de Cultura de `equipamento_cultura_outros` | Só as 10 Fábricas da capital citadas pela Prefeitura (Virada Cultural 2026); o "Núcleo Taipas" da camada fica de fora |
 | Tecnologia: FabLab (17) | [Rede Fab Lab Livre SP](https://www.fablablivresp.prefeitura.sp.gov.br/unidades) | Coordenada do CEU anfitrião ou da camada `conectividade_fablab_*` do GeoSampa |
-| Tecnologia: Telecentro (138) | GeoSampa `conectividade_telecentro` | Carga de 08/07/2025 |
+| Tecnologia: Telecentro (137) | [Páginas regionais da SMIT](https://prefeitura.sp.gov.br/web/inovacao/w/inclusao_digital/246630) (publicadas em 09/06/2025) | Coordenada do link do Google Maps de cada unidade; links curtos resolvidos em `data/raw/smit_links_curtos.json`. 139 entradas, 2 repetidas |
 | Distritos (96) | GeoSampa `distrito_municipal` | |
 
 O GeoSampa é acessado por WFS (https://geosampa.prefeitura.sp.gov.br), uso livre com citação da fonte.

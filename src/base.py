@@ -28,7 +28,12 @@ FONTES = {f"{c}.geojson": WFS + c for c in CAMADAS_GEOSAMPA} | {
     "fablablivresp_unidades.html": "https://www.fablablivresp.prefeitura.sp.gov.br/unidades",
     # fora da base (pontos sem nome próprio); guardado como retrato datado para mapas e discussão
     "wifilivre_comunidades.json": "https://www.wifilivrecomunidades.org/sp/api/dashboard",
-}
+} | {f"smit_telecentros_{r}.html": f"https://prefeitura.sp.gov.br/web/inovacao/w/cursos-telecentro-{r}-1"
+     for r in ["centro", "norte", "sul", "oeste", "leste"]}
+# Fábricas de Cultura em funcionamento na capital, segundo a Prefeitura (Virada Cultural 2026). A camada
+# "Cultura - Outros" do GeoSampa traz uma 11ª, o "Núcleo Taipas", que não aparece em nenhuma lista atual
+FABRICAS_CAPITAL = ["Brasilândia", "Capão Redondo", "Cidade Tiradentes", "Itaim Paulista", "Jaçanã",
+                    "Jardim São Luís", "Parque Belém", "Sapopemba", "Vila Curuçá", "Vila Nova Cachoeirinha"]
 RAIZ = Path(__file__).resolve().parent.parent
 RAW, BASE = RAIZ / "data" / "raw", RAIZ / "data" / "base"
 CRS = "EPSG:31983"  # SIRGAS 2000 / UTM 23S, sistema do GeoSampa
@@ -51,6 +56,7 @@ def baixar(forcar=False):
         arq.write_bytes(urllib.request.urlopen(req, timeout=120).read())
         manifesto[nome] = {"url": url, "baixado_em": datetime.date.today().isoformat()}
     arq_manifesto.write_text(json.dumps(manifesto, indent=2, ensure_ascii=False), encoding="utf-8")
+    resolver_links_curtos()
 
 
 def ler(camada):
@@ -129,10 +135,51 @@ def fablabs(ceus):
     return tabela(linhas, "tecnologia")
 
 
+UNIDADE_SMIT = re.compile(r"<(?:strong|b)>([^<]+)</(?:strong|b)>\s*<br>\s*([^<]*?)\s*(?:&nbsp;)?\s*"
+                          r"<a href=\"([^\"]+)\"[^>]*>\s*(?:&nbsp;)?\s*\(clique aqui")
+
+
+def unidades_smit():
+    for regiao in ["centro", "norte", "sul", "oeste", "leste"]:
+        yield from UNIDADE_SMIT.findall((RAW / f"smit_telecentros_{regiao}.html").read_text(encoding="utf-8"))
+
+
+def resolver_links_curtos():
+    """Guarda o destino dos links curtos do Google Maps, para a base sair igual sem internet."""
+    arq = RAW / "smit_links_curtos.json"
+    cache = json.loads(arq.read_text(encoding="utf-8")) if arq.exists() else {}
+    for _, _, link in unidades_smit():
+        if "goo.gl" in link and link not in cache:
+            cache[link] = urllib.request.urlopen(urllib.request.Request(link, headers={"User-Agent": "Mozilla/5.0"}),
+                                                 timeout=60).url
+    arq.write_text(json.dumps(cache, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
+def telecentros_smit():
+    """Telecentros das páginas regionais da SMIT; coordenada do link do Google Maps de cada unidade."""
+    curtos = json.loads((RAW / "smit_links_curtos.json").read_text(encoding="utf-8"))
+    linhas = []
+    for nome, endereco, link in unidades_smit():
+        link = curtos.get(link, link)
+        # !3d/!4d marcam o ponto do lugar; @lat,lon é o centro da tela e fica de reserva
+        coord = re.findall(r"!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)", link) or re.findall(r"@(-?\d+\.\d+),(-?\d+\.\d+)", link)
+        lat, lon = map(float, coord[-1])
+        # a mesma unidade aparece em duas páginas (Digilab Unibes) ou com dois nomes (CEU Arthur Alvim);
+        # mesma coordenada com endereço diferente é outra unidade com link copiado (ACDEM)
+        if any((lat, lon) == l["latlon"] and parecido(endereco, l["endereco"]) > 0.7 for l in linhas):
+            continue
+        cep = re.search(r"\d{5}-?\d{3}", endereco)
+        linhas.append({"nome": f"Telecentro {limpar(nome)}", "aliases": limpar(nome), "endereco": limpar(endereco),
+                       "cep": cep.group() if cep else "", "fonte": "SMIT", "latlon": (lat, lon),
+                       "geometry": gpd.points_from_xy([lon], [lat], crs="EPSG:4326").to_crs(CRS)[0]})
+    return tabela(linhas, "tecnologia").drop(columns="latlon")
+
+
 def montar():
     ceus, unidades_sem_ceu = ceus_sme()
     outros = ler("equipamento_cultura_outros")
-    fabricas = outros[outros.nm_equipamento.str.contains("Fábrica de Cultura", case=False, na=False)]
+    nomes_fabricas = [f"Fábrica de Cultura {n}" for n in FABRICAS_CAPITAL]
+    fabricas = outros[outros.nm_equipamento.map(limpar).isin(nomes_fabricas)]
     fab = fablabs(ceus)
     eq = pd.concat([
         ceus,
@@ -140,9 +187,9 @@ def montar():
         simples(ler("equipamento_cultura_espacos_culturais"), "espaco_cultural"),
         simples(fabricas, "espaco_cultural"),
         fab.drop(columns="score_local"),
-        simples(ler("conectividade_telecentro"), "tecnologia", "nm_telecentro_fablab", "tx_endereco", "cd_cep")
-        .assign(nome=lambda d: "Telecentro " + d.nome),
+        telecentros_smit(),
     ], ignore_index=True)
+    assert len(fabricas) == len(FABRICAS_CAPITAL), sorted(set(nomes_fabricas) - set(fabricas.nm_equipamento.map(limpar)))
 
     distritos = ler("distrito_municipal")[["cd_distrito_municipal", "nm_distrito_municipal", "nm_regiao_05", "geometry"]]
     # nearest em vez de within: ponto na divisa ou fora do polígono por erro de digitalização
@@ -170,6 +217,8 @@ def checar(eq, contagem, n_distritos, fab):
     assert n_distritos == 96, n_distritos
     assert (eq.tipo == "ceu").sum() == 63, "a página da SME listava 63 CEUs em 26/11/2026"
     assert len(fab) == 17, "o site da rede listava 17 FabLabs em 26/11/2026"
+    assert (eq.fonte == "SMIT").sum() == 137, "as páginas da SMIT listavam 139 entradas, 2 repetidas, em 26/11/2026"
+    assert (eq.tipo == "espaco_cultural").sum() == 48, "38 espaços municipais + 10 Fábricas de Cultura"
     ruins = fab[fab.score_local < 0.6]
     assert ruins.empty, f"FabLab sem correspondência confiável para a coordenada:\n{ruins[['nome', 'score_local']]}"
     assert eq.distrito.notna().all(), "equipamento sem distrito"
