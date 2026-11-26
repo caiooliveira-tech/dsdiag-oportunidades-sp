@@ -1,45 +1,47 @@
 # O que a IA sabe sobre oportunidades para jovens em São Paulo
 
-Protótipo do projeto da disciplina DSDIAG (mestrado TIDD/PUC-SP). O estudo mede se modelos de linguagem conhecem pior os equipamentos públicos (CEUs, bibliotecas e espaços culturais) dos distritos periféricos do que os dos distritos centrais de São Paulo, e se um agente com acesso à base oficial reduz essa diferença.
+Protótipo do projeto da disciplina DSDIAG (mestrado TIDD/PUC-SP). O estudo mede se modelos de linguagem conhecem pior os equipamentos públicos (CEUs, bibliotecas, espaços culturais e espaços de tecnologia) dos distritos periféricos do que os dos distritos centrais de São Paulo, e se um agente com acesso à base oficial reduz essa diferença.
 
 ## Como rodar
 
 Requer [uv](https://docs.astral.sh/uv/).
 
 ```
-uv run src/base.py            # usa as camadas já em data/raw
-uv run src/base.py --baixar   # baixa de novo do GeoSampa
+uv run src/base.py            # usa as fontes já salvas em data/raw
+uv run src/base.py --baixar   # baixa tudo de novo
 ```
 
-O script valida a própria saída: 96 distritos, todo equipamento com distrito, nenhum grupo de CEU com mais de 4 unidades.
+O script valida a própria saída: 96 distritos, 63 CEUs, 17 FabLabs com localização confiável, todo equipamento com distrito.
 
 ## Saídas
 
 | Arquivo | Conteúdo |
 |---|---|
-| `data/base/equipamentos.csv` | Um equipamento por linha: tipo, nome, nome normalizado, aliases, endereço, distrito, região, coordenadas UTM e lat/lon |
+| `data/base/equipamentos.csv` | Um equipamento por linha: tipo, nome, nome normalizado, aliases, endereço, CEP, fonte, distrito, região, coordenadas UTM e lat/lon |
 | `data/base/distritos.csv` | Contagem por distrito e tipo, para os 96 distritos |
-| `data/raw/*.geojson` | Camadas como vieram do WFS do GeoSampa |
-| `data/raw/manifesto.json` | URL e data de download de cada camada |
+| `data/raw/` | Fontes como foram baixadas |
+| `data/raw/manifesto.json` | URL e data de download de cada fonte |
 
 ## Fontes
 
-Camadas do [GeoSampa](https://geosampa.prefeitura.sp.gov.br) (Prefeitura de São Paulo), via WFS, uso livre com citação da fonte:
+| Tipo | Fonte | Observação |
+|---|---|---|
+| CEU (63) | [Lista de unidades da SME](https://ceu.sme.prefeitura.sp.gov.br/unidades-ceus/) | Nome oficial, endereço e coordenadas do mapa da página. Nomes das unidades escolares do GeoSampa (`equipamento_educacao_ceu`) entram como aliases |
+| Biblioteca (152) | GeoSampa `equipamento_cultura_bibliotecas` | Inclui Bosques e Pontos de Leitura |
+| Espaço cultural (49) | GeoSampa `equipamento_cultura_espacos_culturais` + Fábricas de Cultura de `equipamento_cultura_outros` | |
+| Tecnologia: FabLab (17) | [Rede Fab Lab Livre SP](https://www.fablablivresp.prefeitura.sp.gov.br/unidades) | Coordenada do CEU anfitrião ou da camada `conectividade_fablab_*` do GeoSampa |
+| Tecnologia: Telecentro (138) | GeoSampa `conectividade_telecentro` | Carga de 08/07/2025 |
+| Distritos (96) | GeoSampa `distrito_municipal` | |
 
-| Camada WFS | Uso |
-|---|---|
-| `equipamento_educacao_ceu` | CEUs |
-| `equipamento_cultura_bibliotecas` | Bibliotecas |
-| `equipamento_cultura_espacos_culturais` | Espaços culturais municipais |
-| `equipamento_cultura_outros` | Só as Fábricas de Cultura, somadas aos espaços culturais |
-| `distrito_municipal` | Limites dos 96 distritos |
+O GeoSampa é acessado por WFS (https://geosampa.prefeitura.sp.gov.br), uso livre com citação da fonte.
+
+`data/raw/wifilivre_comunidades.json` guarda um retrato do [painel do WiFi Livre SP Comunidades](https://www.wifilivrecomunidades.org/sp) (2.991 pontos de acesso com coordenadas e comunidade). Ele fica fora da base porque os pontos não têm nome próprio que um modelo possa citar.
 
 ## Decisões sobre os dados
 
-- **CEUs.** A camada lista as unidades escolares de cada CEU (CEI, EMEI, EMEF, CEMEI), sem o nome do CEU. O script agrupa unidades a até 300 m umas das outras, ou que tenham o mesmo nome, e usa o nome mais frequente entre elas. Esse nome pode divergir do nome oficial (ex.: as unidades da Rua Olga Fadel Abarca saem como "CEU DIRCE MIGLIACCIO"). Os nomes de todas as unidades ficam na coluna `aliases` para o casamento com as respostas dos modelos. **Pendente:** conferir os 59 nomes contra a lista oficial da Secretaria Municipal de Educação.
-- **Bibliotecas.** A camada inclui bibliotecas públicas, Bosques de Leitura e Pontos de Leitura. Todos entram na base.
-- **Espaços culturais.** A camada de espaços culturais traz só equipamentos municipais. As Fábricas de Cultura (estaduais) estão em "Cultura - Outros" e foram somadas. Oficinas Culturais não aparecem em nenhuma das duas camadas.
-- **Distrito.** Cada equipamento é atribuído ao distrito mais próximo (distância zero quando o ponto está dentro). O script falha se algum ficar a mais de 50 m de qualquer distrito.
+- **CEUs.** A camada do GeoSampa lista as unidades escolares de cada CEU (CEI, EMEI, EMEF), sem o nome do CEU, e não tem 6 dos 63 CEUs da SME. Por isso o nome e a localização vêm da SME. Cada unidade escolar do GeoSampa vira alias do CEU oficial mais próximo, até 1 km.
+- **Correções na fonte da SME.** O CEU Parque Novo Mundo está publicado com longitude sem sinal; o script força coordenadas negativas. O ponto do CEU Campo Limpo fica 74 m além da divisa municipal e é atribuído ao distrito mais próximo.
+- **Distrito.** Cada equipamento vai para o distrito mais próximo (distância zero quando o ponto está dentro). O script falha se algum ficar a mais de 150 m de qualquer distrito.
 
 ## Uso de IA
 

@@ -18,5 +18,29 @@
   "distrito_municipal": {
     "url": "https://wfs.geosampa.prefeitura.sp.gov.br/geoserver/geoportal/wfs?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json&typeNames=geoportal:distrito_municipal",
     "baixado_em": "2026-11-26"
+  },
+  "conectividade_fablab_grande.geojson": {
+    "url": "https://wfs.geosampa.prefeitura.sp.gov.br/geoserver/geoportal/wfs?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json&typeNames=geoportal:conectividade_fablab_grande",
+    "baixado_em": "2026-11-26"
+  },
+  "conectividade_fablab_pequeno.geojson": {
+    "url": "https://wfs.geosampa.prefeitura.sp.gov.br/geoserver/geoportal/wfs?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json&typeNames=geoportal:conectividade_fablab_pequeno",
+    "baixado_em": "2026-11-26"
+  },
+  "conectividade_telecentro.geojson": {
+    "url": "https://wfs.geosampa.prefeitura.sp.gov.br/geoserver/geoportal/wfs?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json&typeNames=geoportal:conectividade_telecentro",
+    "baixado_em": "2026-11-26"
+  },
+  "sme_unidades_ceus.html": {
+    "url": "https://ceu.sme.prefeitura.sp.gov.br/unidades-ceus/",
+    "baixado_em": "2026-11-26"
+  },
+  "fablablivresp_unidades.html": {
+    "url": "https://www.fablablivresp.prefeitura.sp.gov.br/unidades",
+    "baixado_em": "2026-11-26"
+  },
+  "wifilivre_comunidades.json": {
+    "url": "https://www.wifilivrecomunidades.org/sp/api/dashboard",
+    "baixado_em": "2026-11-26"
   }
 }
