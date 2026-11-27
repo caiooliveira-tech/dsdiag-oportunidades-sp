@@ -11,7 +11,10 @@ Itens citados como vizinhos (no_distrito = false) não entram nas métricas e n�
 
 A revisão manual fica em data/avaliacao/revisao_<condicao>.csv, uma linha por nome citado em cada pergunta
 (o mesmo nome nas 3 repetições é revisado uma vez). Preencha a coluna "decisao" com:
-  o id da base (ex.: ceu_198)  |  inexistente  |  fora_da_base  |  nao_e_equipamento
+  o id da base (ex.: ceu_198)  |  inexistente  |  fora_da_base  |  fora_da_categoria  |  nao_e_equipamento
+  (fora_da_categoria: existe, mas não é do tipo perguntado nem de outro tipo da base; ex.: teatro, museu,
+   espaço privado, posto de atendimento)
+e registre em "observacao" o motivo, em "fonte" o link consultado e em "revisor" quem decidiu.
 Ao rodar de novo, decisões já preenchidas são mantidas e aplicadas.
 
 Uso: uv run src/casamento.py [--condicao A]
@@ -122,11 +125,12 @@ def main():
     arq_rev = AVALIACAO / f"revisao_{a.condicao}.csv"
     novo = pd.DataFrame(revisar, columns=["chave", "pergunta_id", "distrito", "tipo", "nome", "endereco",
                                           "motivo", "sugestoes"]).drop(columns="Index", errors="ignore")
+    colunas_revisao = ["decisao", "observacao", "fonte", "revisor"]
     if arq_rev.exists():
-        antigo = pd.read_csv(arq_rev, dtype=str)[["chave", "decisao", "observacao"]]
+        antigo = pd.read_csv(arq_rev, dtype=str).reindex(columns=["chave", *colunas_revisao])
         novo = novo.merge(antigo, on="chave", how="left")
     else:
-        novo[["decisao", "observacao"]] = None
+        novo[colunas_revisao] = None
     novo.to_csv(arq_rev, index=False, encoding="utf-8")
     decisoes = novo.dropna(subset=["decisao"]).set_index("chave").decisao
 
@@ -134,7 +138,7 @@ def main():
         id_ = auto.get(chave) or decisoes.get(chave)
         if id_ is None:
             return None, "revisar"
-        if id_ in ("inexistente", "fora_da_base", "nao_e_equipamento"):
+        if id_ in ("inexistente", "fora_da_base", "fora_da_categoria", "nao_e_equipamento"):
             return None, id_
         assert id_ in info.index, f"decisão com id desconhecido: {id_}"
         e = info.loc[id_]
