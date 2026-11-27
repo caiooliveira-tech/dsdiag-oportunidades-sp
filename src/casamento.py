@@ -35,7 +35,7 @@ AVALIACAO = RAIZ / "data" / "avaliacao"
 GENERICAS = set("""ceu centro educacional unificado biblioteca bibliotecas bibliotech publica publico municipal
 estadual telecentro telecentros fab lab fablab livre sp casa cultura cultural espaco ponto leitura bosque fabrica
 formacao de da do das dos e o a em na no prof profa professor professora dr dra pe unidade prefeitura rede uab
-digilab acessa descomplica tematica""".split())
+digilab acessa descomplica tematica bpm bpe""".split())
 ACEITA = 90  # nota mínima para aceitar sozinho um casamento do mesmo tipo
 DUVIDA = 75  # abaixo disso, o item não lembra nada da base
 # palavras de nome de distrito comuns demais para distinguir lugar

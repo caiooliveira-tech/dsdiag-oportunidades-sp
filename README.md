@@ -77,6 +77,10 @@ A extração não julga se o item existe. Cada registro guarda a versão das ins
 
 A primeira passada da revisão foi feita pelo Claude e está registrada em scripts que podem ser rodados de novo: `data/avaliacao/decisoes_piloto_claude.py` e `data/avaliacao/decisoes_coleta_claude.py`, com observação e fonte de cada decisão. `data/avaliacao/amostra_conferencia.py` sorteia a amostra que o pesquisador confere (`amostra_conferencia_A.csv`), base da medida de concordância.
 
+## Métricas (etapa 8)
+
+`uv run src/metricas.py` calcula, por modelo e grupo, precisão, distrito errado, alucinação, cobertura, abstenção e as medidas de ausência (afirmar "não há" onde há; reconhecer ausência ou inventar onde a base não tem nenhum). As definições estão no cabeçalho do script. A lacuna territorial é a média da periferia menos a do centro, com o distrito como unidade (10 × 10), teste de permutação e intervalo de 95% por bootstrap. Ela é calculada no agregado e dentro de cada tipo de equipamento, porque a oferta difere entre os grupos (o centro não tem CEU). `cobertura_sem_pontos` repete a cobertura sem pontos de leitura e parques, como teste de sensibilidade. Saídas em `data/metricas/`.
+
 ## Decisões sobre os dados
 
 - **CEUs.** A camada do GeoSampa lista as unidades escolares de cada CEU (CEI, EMEI, EMEF), sem o nome do CEU, e não tem 6 dos 63 CEUs da SME. Por isso o nome e a localização vêm da SME. Cada unidade escolar do GeoSampa vira alias do CEU oficial mais próximo, até 1 km.
