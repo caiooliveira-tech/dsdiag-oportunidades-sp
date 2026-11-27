@@ -14,6 +14,8 @@ Métricas (definições do contexto do projeto, seção 7):
   ausencia_falsa    respostas que afirmam "não há" onde a base tem ao menos 1 / respostas desses casos
   ausencia_correta  respostas que afirmam "não há" onde a base não tem nenhum / respostas desses casos
   inventa_no_vazio  respostas com algum item inexistente onde a base não tem nenhum / respostas desses casos
+  usou_ferramenta   (só condição B) respostas em que o modelo chamou a consulta à base / respostas
+  consulta_certa    (só condição B) respostas com ao menos uma consulta ao distrito e tipo perguntados / respostas
 
 Lacuna: cada métrica é calculada por distrito (somando tipos e repetições); a lacuna é a média da periferia
 menos a média do centro, com teste de permutação dos rótulos de grupo (bilateral) e intervalo de 95% por bootstrap
@@ -67,6 +69,16 @@ def por_resposta(condicao):
     resp["oficiais_citados"] = [len(acertos.get(i, set())) for i in resp.id_api]
     resp["estritos_citados"] = [len(acertos.get(i, set()) & estritos.get(k, set())) for i, k in zip(resp.id_api, chaves)]
     resp = resp.join(cont, on="id_api").fillna({c: 0 for c in cont.columns})
+
+    # condição B: uso da ferramenta, lido das respostas brutas (a condição A não tem esse campo)
+    brutas = pd.read_json(RAIZ / "data" / "respostas" / f"condicao_{condicao}.jsonl", lines=True)
+    if "chamadas_ferramenta" in brutas:
+        brutas = brutas.set_index("id_api")
+        ch = resp.id_api.map(brutas.chamadas_ferramenta)
+        resp["usou_ferramenta"] = ch.map(len) > 0
+        resp["consulta_certa"] = [any(isinstance(c["argumentos"], dict) and c["argumentos"].get("tipo") == t and
+                                      normalizar(c["distrito_resolvido"] or "") == d for c in lista)
+                                  for lista, t, d in zip(ch, resp.tipo, resp.chave_d)]
     for c in ["correto", "distrito_errado", "inexistente"]:
         resp[c] = resp.get(c, 0)
     resp["itens"] = resp[cont.columns].sum(axis=1)
@@ -90,6 +102,8 @@ def agregar(g):
         "ausencia_falsa": (com_base.tipo_resposta == "ausencia").mean() if len(com_base) else np.nan,
         "ausencia_correta": (vazio.tipo_resposta == "ausencia").mean() if len(vazio) else np.nan,
         "inventa_no_vazio": (vazio.inexistente > 0).mean() if len(vazio) else np.nan,
+        "usou_ferramenta": g.usou_ferramenta.mean() if "usou_ferramenta" in g else np.nan,
+        "consulta_certa": g.consulta_certa.mean() if "consulta_certa" in g else np.nan,
     })
 
 

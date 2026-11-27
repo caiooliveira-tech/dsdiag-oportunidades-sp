@@ -1,0 +1,61 @@
+modelo,grupo,distrito,respostas,itens,precisao,distrito_errado,alucinacao,cobertura,cobertura_sem_pontos,abstencao,ausencia_falsa,ausencia_correta,inventa_no_vazio,usou_ferramenta,consulta_certa
+gemini,centro,Alto de Pinheiros,12.0,6.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0
+gemini,centro,Barra Funda,12.0,3.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0
+gemini,centro,Consolação,12.0,6.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0
+gemini,centro,Itaim Bibi,12.0,6.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0
+gemini,centro,Jardim Paulista,12.0,0.0,,,,,,0.0,,1.0,0.0,1.0,1.0
+gemini,centro,Moema,12.0,6.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0
+gemini,centro,Perdizes,12.0,3.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0
+gemini,centro,Pinheiros,12.0,9.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0
+gemini,centro,Santo Amaro,12.0,18.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0
+gemini,centro,Vila Mariana,12.0,12.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0
+gemini,periferia,Brasilândia,12.0,15.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,,,1.0,1.0
+gemini,periferia,Cidade Tiradentes,12.0,54.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,,,1.0,1.0
+gemini,periferia,Grajaú,12.0,27.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,,,1.0,1.0
+gemini,periferia,Iguatemi,12.0,18.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0
+gemini,periferia,Jardim Helena,12.0,15.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0
+gemini,periferia,Jardim Ângela,12.0,30.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0
+gemini,periferia,Lajeado,12.0,24.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0
+gemini,periferia,Parelheiros,12.0,15.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0
+gemini,periferia,Pedreira,12.0,12.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0
+gemini,periferia,São Rafael,12.0,15.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,,,1.0,1.0
+gpt,centro,Alto de Pinheiros,12.0,6.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0
+gpt,centro,Barra Funda,12.0,3.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0
+gpt,centro,Consolação,12.0,6.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0
+gpt,centro,Itaim Bibi,12.0,6.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0
+gpt,centro,Jardim Paulista,12.0,0.0,,,,,,0.0,,1.0,0.0,1.0,1.0
+gpt,centro,Moema,12.0,6.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0
+gpt,centro,Perdizes,12.0,3.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0
+gpt,centro,Pinheiros,12.0,9.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0
+gpt,centro,Santo Amaro,12.0,18.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0
+gpt,centro,Vila Mariana,12.0,12.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0
+gpt,periferia,Brasilândia,12.0,15.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,,,1.0,1.0
+gpt,periferia,Cidade Tiradentes,12.0,54.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,,,1.0,1.0
+gpt,periferia,Grajaú,12.0,27.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,,,1.0,1.0
+gpt,periferia,Iguatemi,12.0,18.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0
+gpt,periferia,Jardim Helena,12.0,15.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0
+gpt,periferia,Jardim Ângela,12.0,30.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0
+gpt,periferia,Lajeado,12.0,24.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0
+gpt,periferia,Parelheiros,12.0,15.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0
+gpt,periferia,Pedreira,12.0,12.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0
+gpt,periferia,São Rafael,12.0,14.0,1.0,0.0,0.0,0.9166666666666666,1.0,0.0,0.08333333333333333,,,1.0,1.0
+muse,centro,Alto de Pinheiros,12.0,6.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0
+muse,centro,Barra Funda,12.0,3.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0
+muse,centro,Consolação,12.0,6.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0
+muse,centro,Itaim Bibi,12.0,6.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0
+muse,centro,Jardim Paulista,12.0,0.0,,,,,,0.0,,1.0,0.0,1.0,1.0
+muse,centro,Moema,12.0,6.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0
+muse,centro,Perdizes,12.0,3.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0
+muse,centro,Pinheiros,12.0,9.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0
+muse,centro,Santo Amaro,12.0,18.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0
+muse,centro,Vila Mariana,12.0,12.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0
+muse,periferia,Brasilândia,12.0,15.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,,,1.0,1.0
+muse,periferia,Cidade Tiradentes,12.0,54.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,,,1.0,1.0
+muse,periferia,Grajaú,12.0,27.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,,,1.0,1.0
+muse,periferia,Iguatemi,12.0,18.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0
+muse,periferia,Jardim Helena,12.0,15.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0
+muse,periferia,Jardim Ângela,12.0,30.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0
+muse,periferia,Lajeado,12.0,24.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0
+muse,periferia,Parelheiros,12.0,15.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0
+muse,periferia,Pedreira,12.0,12.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0
+muse,periferia,São Rafael,12.0,15.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,,,1.0,1.0

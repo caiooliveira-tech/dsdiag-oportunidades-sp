@@ -61,6 +61,12 @@ O arquivo de saída traz `posicao_mapa_2025` e `pontuacao_mapa_2025` de cada dis
 OPENROUTER_API_KEY=...
 ```
 
+## Condição B (agente com consulta à base)
+
+`uv run src/agente.py --modelos ...` faz as mesmas perguntas aos mesmos modelos, com a mesma temperatura e sem mensagem de sistema, oferecendo uma ferramenta `consultar_equipamentos(distrito, tipo)` que devolve nome e endereço da base (`data/base/equipamentos.csv`). O modelo decide se usa a ferramenta; cada resposta em `data/respostas/condicao_B.jsonl` grava as chamadas feitas. `uv run src/agente.py --ferramenta "Grajaú" ceu` mostra o que a ferramenta devolve, sem API. A condição B usa `max_tokens` de 8.000, porque sem limite o OpenRouter reserva o custo do pior caso e recusa a chamada com saldo baixo; nenhuma resposta chegou perto desse limite.
+
+A base consultada é a mesma do gabarito, então a precisão tende a ser alta por construção. A condição B mede se o agente consulta, se consulta o distrito e o tipo certos e se para de inventar.
+
 ## Extração (etapa 5)
 
 `uv run src/extracao.py` lê as respostas brutas e grava `data/avaliacao/extracao_A.jsonl` (uma linha por resposta) e `data/avaliacao/itens_A.csv` (uma linha por item citado). O extrator é o `anthropic/claude-haiku-5.5`, de uma empresa diferente das avaliadas, com temperatura 0 e saída em esquema JSON. Para cada resposta ele registra:

@@ -13,6 +13,7 @@ Saída: data/respostas/condicao_A.jsonl, uma linha por chamada. Retoma de onde p
 """
 import argparse
 import datetime
+import http.client
 import json
 import os
 import sys
@@ -41,9 +42,10 @@ def chave():
     sys.exit("OPENROUTER_API_KEY não encontrada em .env nem no ambiente")
 
 
-def perguntar(modelo, texto, api_key, tentativas=4):
-    corpo = json.dumps({"model": modelo, "temperature": TEMPERATURA,
-                        "messages": [{"role": "user", "content": texto}]}).encode()
+def perguntar(modelo, texto, api_key, tentativas=6, **extra):
+    """texto: a pergunta, ou a lista de mensagens já montada (condição B). extra: campos a mais no corpo (tools)."""
+    mensagens = texto if isinstance(texto, list) else [{"role": "user", "content": texto}]
+    corpo = json.dumps({"model": modelo, "temperature": TEMPERATURA, "messages": mensagens, **extra}).encode()
     req = urllib.request.Request(URL, data=corpo, headers={"Authorization": f"Bearer {api_key}",
                                                            "Content-Type": "application/json"})
     for i in range(tentativas):
@@ -51,9 +53,14 @@ def perguntar(modelo, texto, api_key, tentativas=4):
             return json.loads(urllib.request.urlopen(req, timeout=180).read())
         except urllib.error.HTTPError as e:
             if e.code in (429, 500, 502, 503) and i < tentativas - 1:
-                time.sleep(2 ** (i + 2))
+                # o limite por minuto de contas novas (429) só libera depois de uma janela de 60 s
+                time.sleep(min(2 ** (i + 2), 60))
                 continue
             raise SystemExit(f"{modelo}: HTTP {e.code} {e.read()[:300]!r}")
+        except (urllib.error.URLError, http.client.HTTPException, ConnectionError, TimeoutError) as e:
+            if i == tentativas - 1:
+                raise SystemExit(f"{modelo}: conexão falhou ({e!r})")
+            time.sleep(min(2 ** (i + 2), 60))
 
 
 def main():

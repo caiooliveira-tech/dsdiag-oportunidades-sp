@@ -46,6 +46,8 @@ FORCAR_REVISAO = {
     "d06_biblioteca | casa mario de andrade",  # casa-museu na Barra Funda, não a Biblioteca Mário de Andrade
     "d11_biblioteca | biblioteca do ceu paz profa maria beatriz nascimento",  # CEU Paz com patrono do CEU Taipas
     "d30_espaco_cultural | biblioteca publica municipal cora coralina",  # biblioteca citada como espaço cultural
+    # condição B: nome por extenso da BPM empata com o CEU anfitrião
+    "d33_biblioteca | bpm ceu alto alegre biblioteca publica municipal do ceu alto alegre",
 }
 
 

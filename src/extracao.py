@@ -9,6 +9,7 @@ Saídas: data/avaliacao/extracao_<condicao>.jsonl (uma linha por resposta, retom
 """
 import argparse
 import hashlib
+import http.client
 import json
 import sys
 import time
@@ -81,7 +82,8 @@ def extrair(registro, api_key, tentativas=4):
             dados = json.loads(r["choices"][0]["message"]["content"])
             assert dados["tipo_resposta"] in ("lista", "ausencia", "abstencao")
             return dados, r
-        except (urllib.error.HTTPError, json.JSONDecodeError, KeyError, AssertionError) as e:
+        except (urllib.error.URLError, http.client.HTTPException, ConnectionError, TimeoutError,
+                json.JSONDecodeError, KeyError, AssertionError) as e:
             if i == tentativas - 1:
                 raise SystemExit(f"{registro['id_api']}: {e!r}")
             time.sleep(2 ** (i + 2))
