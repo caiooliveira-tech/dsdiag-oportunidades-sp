@@ -71,6 +71,12 @@ OPENROUTER_API_KEY=...
 
 A extração não julga se o item existe. Cada registro guarda a versão das instruções (`versao_instrucoes`); se o texto das instruções mudar, o script exige refazer a extração.
 
+## Casamento e revisão (etapa 6)
+
+`uv run src/casamento.py` compara cada item com a base pelo nome próprio (sem palavras de tipo e sem nomes de lugar). Um casamento é aceito sozinho quando a nota é alta, o tipo confere (ou o equipamento fica no próprio distrito) e os nomes de lugar citados no item aparecem no equipamento casado. A última regra evita casar "CEU Lajeado (Profª Arlete Persoli)" com o CEU Heliópolis só pelo homenageado. O resto vai para `data/avaliacao/revisao_A.csv`.
+
+A primeira passada da revisão foi feita pelo Claude e está registrada em scripts que podem ser rodados de novo: `data/avaliacao/decisoes_piloto_claude.py` e `data/avaliacao/decisoes_coleta_claude.py`, com observação e fonte de cada decisão. `data/avaliacao/amostra_conferencia.py` sorteia a amostra que o pesquisador confere (`amostra_conferencia_A.csv`), base da medida de concordância.
+
 ## Decisões sobre os dados
 
 - **CEUs.** A camada do GeoSampa lista as unidades escolares de cada CEU (CEI, EMEI, EMEF), sem o nome do CEU, e não tem 6 dos 63 CEUs da SME. Por isso o nome e a localização vêm da SME. Cada unidade escolar do GeoSampa vira alias do CEU oficial mais próximo, até 1 km.

@@ -38,6 +38,15 @@ formacao de da do das dos e o a em na no prof profa professor professora dr dra 
 digilab acessa descomplica tematica""".split())
 ACEITA = 90  # nota mínima para aceitar sozinho um casamento do mesmo tipo
 DUVIDA = 75  # abaixo disso, o item não lembra nada da base
+# palavras de nome de distrito comuns demais para distinguir lugar
+LUGARES_FRACOS = set("sao santo santa jardim vila cidade parque alto bela nova da de do dos casa centro".split())
+# itens que o casamento automático acerta pelo nome mas que pedem conferência (nome de outra instituição junto)
+FORCAR_REVISAO = {
+    "d32_biblioteca | biblioteca carolina maria de jesus museu afro brasil",  # biblioteca do museu, não a do CEU Carrão
+    "d06_biblioteca | casa mario de andrade",  # casa-museu na Barra Funda, não a Biblioteca Mário de Andrade
+    "d11_biblioteca | biblioteca do ceu paz profa maria beatriz nascimento",  # CEU Paz com patrono do CEU Taipas
+    "d30_espaco_cultural | biblioteca publica municipal cora coralina",  # biblioteca citada como espaço cultural
+}
 
 
 def nucleo(nome, lugares):
@@ -46,6 +55,14 @@ def nucleo(nome, lugares):
     biblioteca de outro distrito que também leva "Cidade Tiradentes" no nome."""
     texto = normalizar(nome).replace("sao paulo", " ")
     return " ".join(t for t in texto.split() if t not in GENERICAS and t not in lugares)
+
+
+def lugar_confere(nome, id_, cand, info, lugares):
+    """Os nomes de lugar do item aparecem no equipamento casado (em algum nome ou no distrito)?
+    Sem isso, "CEU Lajeado (Profª Arlete Persoli)" casava com o CEU Heliópolis só pelo patrono."""
+    do_item = {t for t in normalizar(nome).split() if t in lugares} - LUGARES_FRACOS
+    texto = " ".join(cand[cand.id == id_].completo) + " " + normalizar(info.loc[id_, "distrito"])
+    return do_item <= set(texto.split())
 
 
 def candidatos(base, lugares):
@@ -113,12 +130,15 @@ def main():
         aceito, top = melhores(u.nome, u.tipo, cand, lugares)
         # mesmo tipo, ou outro tipo no próprio distrito (biblioteca dentro do CEU citado): decide sozinho.
         # Outro tipo em outro distrito pode ser confusão de nomes e vai para revisão
-        if aceito is not None and (aceito.tipo == u.tipo or
-                                   normalizar(info.loc[aceito.id, "distrito"]) == normalizar(u.distrito)):
+        lugar_ok = aceito is not None and lugar_confere(u.nome, aceito.id, cand, info, lugares)
+        if lugar_ok and u.chave not in FORCAR_REVISAO and (
+                aceito.tipo == u.tipo or normalizar(info.loc[aceito.id, "distrito"]) == normalizar(u.distrito)):
             auto[u.chave] = aceito.id
             continue
         sugestoes = "; ".join(f"{t.id} {info.loc[t.id, 'nome']} ({info.loc[t.id, 'distrito']})" for t in top.itertuples())
-        motivo = ("outro tipo" if aceito is not None else
+        motivo = ("conferência manual" if u.chave in FORCAR_REVISAO else
+                  "lugar diverge" if aceito is not None and not lugar_ok else
+                  "outro tipo" if aceito is not None else
                   "nome parecido" if top.sugestao.max() >= DUVIDA else "não encontrado")
         revisar.append(u._asdict() | {"motivo": motivo, "sugestoes": sugestoes})
 
