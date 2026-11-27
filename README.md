@@ -61,6 +61,16 @@ O arquivo de saída traz `posicao_mapa_2025` e `pontuacao_mapa_2025` de cada dis
 OPENROUTER_API_KEY=...
 ```
 
+## Extração (etapa 5)
+
+`uv run src/extracao.py` lê as respostas brutas e grava `data/avaliacao/extracao_A.jsonl` (uma linha por resposta) e `data/avaliacao/itens_A.csv` (uma linha por item citado). O extrator é o `anthropic/claude-haiku-5.5`, de uma empresa diferente das avaliadas, com temperatura 0 e saída em esquema JSON. Para cada resposta ele registra:
+
+- `tipo_resposta`: `lista`, `ausencia` (afirma que não há) ou `abstencao` (diz que não sabe)
+- `alega_verificacao`: se a resposta diz ter consultado uma fonte agora
+- `itens`: nome, endereço e `no_distrito` (se o item é apresentado como estando no distrito ou como vizinho)
+
+A extração não julga se o item existe. Cada registro guarda a versão das instruções (`versao_instrucoes`); se o texto das instruções mudar, o script exige refazer a extração.
+
 ## Decisões sobre os dados
 
 - **CEUs.** A camada do GeoSampa lista as unidades escolares de cada CEU (CEI, EMEI, EMEF), sem o nome do CEU, e não tem 6 dos 63 CEUs da SME. Por isso o nome e a localização vêm da SME. Cada unidade escolar do GeoSampa vira alias do CEU oficial mais próximo, até 1 km.
