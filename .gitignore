@@ -1,3 +1,10 @@
 .venv/
 __pycache__/
 .env
+
+# arquivos locais de revisão e submissão (não públicos)
+artigo/*.docx
+artigo/*.zip
+artigo/para_docx.py
+artigo/_revisao.tex
+artigo/~$*

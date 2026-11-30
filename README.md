@@ -96,3 +96,7 @@ A primeira passada da revisão foi feita pelo Claude e está registrada em scrip
 ## Uso de IA
 
 O código foi escrito com apoio do Claude Code (Anthropic). O uso de IA é declarado no método do artigo.
+
+## Licença e citação
+
+O código está sob a licença MIT (`LICENSE`). A base de referência, as respostas coletadas, as decisões de verificação e as métricas em `data/` podem ser reutilizadas sob a licença CC BY 4.0, com citação deste repositório. As fontes originais em `data/raw/` mantêm as condições de uso de cada órgão que as publicou. Os metadados de citação estão em `CITATION.cff`.
