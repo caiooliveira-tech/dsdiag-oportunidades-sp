@@ -99,4 +99,4 @@ O código foi escrito com apoio do Claude Code (Anthropic). O uso de IA é decla
 
 ## Licença e citação
 
-O código está sob a licença MIT (`LICENSE`). A base de referência, as respostas coletadas, as decisões de verificação e as métricas em `data/` podem ser reutilizadas sob a licença CC BY 4.0, com citação deste repositório. As fontes originais em `data/raw/` mantêm as condições de uso de cada órgão que as publicou. Os metadados de citação estão em `CITATION.cff`.
+O código está sob a licença MIT (`LICENSE`). A base de referência, as respostas coletadas, as decisões de verificação e as métricas em `data/` podem ser reutilizadas sob a licença CC BY 4.0, com citação deste repositório. As fontes originais em `data/raw/` mantêm as condições de uso de cada órgão que as publicou. Os metadados de citação estão em `CITATION.cff`. A versão usada no artigo (v1.0.0) está arquivada no Zenodo: [10.5281/zenodo.24670688](https://doi.org/10.5281/zenodo.24670688).
