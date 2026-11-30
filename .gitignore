@@ -8,3 +8,4 @@ artigo/*.zip
 artigo/para_docx.py
 artigo/_revisao.tex
 artigo/~$*
+artigo/*.pdf

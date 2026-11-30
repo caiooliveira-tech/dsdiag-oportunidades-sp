@@ -43,17 +43,19 @@
 }
 \fi
 
+\ifcego\newcommand\blocomail{}\else\newcommand\blocomail{%
+\begin{mail}
+Programa de Pós-Graduação em Tecnologias da Inteligência e Design Digital (TIDD), Pontifícia Universidade Católica de São Paulo, Rua Monte Alegre, 984, Perdizes, São Paulo, SP, 05014-901, Brasil.
+\end{mail}
+}\fi
+
 \begin{document}
 
 \begin{frontmatter}
 
 \maketitle
 
-\ifcego\else
-\begin{mail}
-Programa de Pós-Graduação em Tecnologias da Inteligência e Design Digital (TIDD), Pontifícia Universidade Católica de São Paulo, Rua Monte Alegre, 984, Perdizes, São Paulo, SP, 05014-901, Brasil.
-\end{mail}
-\fi
+\blocomail
 
 \begin{abstract-pt}
 [Contexto] Jovens brasileiros já usam IA generativa para buscar informação, e um modelo que conheça pior a periferia pode agravar a desigualdade de acesso a oportunidades. [Objetivo] Verificou-se se três modelos de uso comum (GPT, Gemini e Meta) respondem com a mesma qualidade sobre equipamentos públicos para jovens (bibliotecas, CEUs, espaços culturais e de tecnologia) em distritos periféricos e centrais de São Paulo, e se um agente com consulta a dados oficiais reduz a diferença. [Método] Dez distritos de cada grupo foram escolhidos pelo Índice Paulista de Vulnerabilidade Social, e uma base de 417 equipamentos foi montada com fontes da Prefeitura. Os modelos responderam a 80 perguntas, com 3 repetições, sem ferramentas (condição A) e com uma ferramenta de consulta à base (condição B). Os 1.282 itens citados sem ferramentas foram cruzados com a base ou verificados em listas oficiais e outras fontes públicas. [Resultados] Sem ferramentas, os três modelos citaram mais equipamentos inexistentes na periferia, significativamente no GPT (20\% contra 6\% dos itens) e no Gemini (10\% contra 0\%); onde não havia equipamento do tipo, o GPT inventou ao menos um em 56\% das respostas na periferia e em 9\% no centro. A cobertura de bibliotecas foi menor na periferia nos três modelos. Com a ferramenta, consultaram a base em todas as respostas e não citaram item inexistente. [Conclusão] A desigualdade está mais no que os modelos inventam do que no que deixam de citar, e ancorar a resposta em dados oficiais a elimina quando a base é completa.
