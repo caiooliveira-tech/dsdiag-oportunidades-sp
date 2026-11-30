@@ -83,9 +83,9 @@ Digital inclusion, Hallucination, Language models, Retrieval-augmented generatio
 \section{Introdução}
 \label{sec:intro}
 
-Em 2025, 65\% das crianças e adolescentes brasileiros de 9 a 17 anos usaram IA generativa em ao menos uma atividade cotidiana, e 68\% dos que têm de 13 a 17 anos recorreram a ela para pesquisas escolares ou para estudar \citep{cetic2026}. Quando um jovem pergunta a um assistente onde há uma biblioteca, um curso ou um espaço de cultura perto de casa, a resposta passa a mediar o acesso a serviços públicos. Se essa mediação for pior para quem mora na periferia, a ferramenta reproduz a desigualdade que poderia ajudar a reduzir.
+Em 2025, 65\% dos usuários de Internet de 9 a 17 anos no Brasil usaram IA generativa para ao menos uma das finalidades investigadas pela pesquisa TIC Kids Online, e a finalidade mais citada, por 59\%, foi fazer pesquisas escolares ou estudar \citep{cetic2026}. Quando um jovem pergunta a um assistente onde há uma biblioteca, um curso ou um espaço de cultura perto de casa, a resposta passa a mediar o acesso a serviços públicos. Se essa mediação for pior para quem mora na periferia, a ferramenta reproduz a desigualdade que poderia ajudar a reduzir.
 
-O acesso à tecnologia não garante resultados equivalentes. \citet{vandijk2020} descreve a exclusão digital em etapas sucessivas, do acesso material às habilidades e aos usos, e \citet{ragnedda2017} chama de terceira exclusão a diferença nos benefícios que grupos sociais tiram do mesmo uso. Um modelo que responde com menos precisão sobre a periferia produz exatamente esse tipo de diferença: o jovem tem o acesso e a habilidade, e recebe uma informação pior.
+O acesso à tecnologia não garante resultados equivalentes. \citet{vandijk2020} descreve a exclusão digital em etapas sucessivas, da motivação e do acesso material às habilidades, aos usos e aos resultados, e \citet{ragnedda2017} chama de terceira exclusão a diferença nos benefícios que grupos sociais tiram do mesmo uso. Um modelo que responde com menos precisão sobre a periferia produz exatamente esse tipo de diferença: o jovem tem o acesso e a habilidade, e recebe uma informação pior.
 
 Estudos de viés geográfico em modelos de linguagem compararam países e regiões do mundo \citep{manvi2024,moayeri2024}. Não encontramos estudo que medisse, dentro de uma mesma cidade, se os modelos conhecem igualmente os equipamentos públicos de bairros ricos e pobres. Este artigo faz essa medição para São Paulo e testa uma solução: um agente que consulta a base oficial antes de responder.
 
@@ -105,7 +105,7 @@ A desigualdade de informação sobre lugares é anterior aos modelos de linguage
 
 \subsection{Alucinação e geração aumentada por recuperação}
 
-Chama-se alucinação o conteúdo gerado que não tem apoio na fonte ou no mundo \citep{ji2023}. Numa pergunta sobre equipamentos públicos, ela aparece como um nome plausível que não corresponde a nada, como um CEU com o nome do bairro. A geração aumentada por recuperação (RAG) busca documentos numa base externa e os entrega ao modelo junto com a pergunta \citep{lewis2020}. \citet{havaldar2026} testaram essa estratégia em perguntas factuais sobre cerca de 2 mil empresas de diferentes países e observaram que o contexto correto melhorou as respostas sem eliminar as diferenças geográficas. Revisões sobre agentes urbanos baseados em modelos de linguagem apontam a equidade espacial como um dos problemas em aberto do campo \citep{han2025}.
+Chama-se alucinação o conteúdo gerado sem sentido ou infiel à fonte de referência \citep{ji2023}. Numa pergunta sobre equipamentos públicos, ela aparece como um nome plausível que não corresponde a nada, como um CEU com o nome do bairro. A geração aumentada por recuperação (RAG) busca documentos numa base externa e os entrega ao modelo junto com a pergunta \citep{lewis2020}. \citet{havaldar2026} testaram essa estratégia em perguntas factuais sobre cerca de 2 mil empresas de diferentes países e observaram que o contexto correto melhorou as respostas sem eliminar as diferenças geográficas. Uma revisão sobre agentes urbanos baseados em modelos de linguagem aponta a equidade espacial, quando decisões favorecem ou ignoram sistematicamente certas áreas, como um dos desafios para o uso desses agentes \citep{han2025}.
 
 \subsection{Dados sobre a distribuição de equipamentos em São Paulo}
 
@@ -308,7 +308,7 @@ O presente trabalho foi realizado com apoio da Coordenação de Aperfeiçoamento
 \fi
 
 \begin{furtherinformation}
-\textbf{Ética.} A pesquisa usou apenas dados públicos agregados e respostas de modelos de linguagem, sem participantes humanos, e dispensa registro no sistema CEP/Conep segundo o art.~1º, parágrafo único, da Resolução CNS nº 510/2016 \citep{cns2016}.
+\textbf{Ética.} A pesquisa usou apenas dados públicos agregados e respostas de modelos de linguagem, sem participantes humanos, e dispensa registro no sistema CEP/Conep segundo o art.~1º, parágrafo único, incisos II, III e V, da Resolução CNS nº 510/2016 \citep{cns2016}.
 
 \textbf{Uso de IA generativa.} Além dos modelos avaliados, o estudo usou ferramentas de IA em quatro etapas, todas sob supervisão do autor: o código do pipeline foi escrito com o Claude Code (Anthropic); a extração dos itens usou o modelo Claude Haiku 5.5 (Anthropic), conforme descrito no método; a verificação caso a caso dos itens e a busca de evidências na web foram feitas com o Claude Opus 5.5 (Anthropic), com fonte registrada para cada decisão; e o texto do artigo foi redigido com apoio do mesmo modelo. O autor revisou o código, as decisões e o texto, e responde pelo conteúdo.
 \end{furtherinformation}
